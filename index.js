@@ -168,7 +168,7 @@ app.get('/mcp', handleSessionRequest);
 app.delete('/mcp', handleSessionRequest);
 
 // ---------- listen ----------
-const server = app.listen(3000, () => {
+const server = app.listen(3000, '127.0.0.1', () => {
   console.log('Model Context Protocol server (Streamable HTTP) running on port 3000');
   console.log('[listen] server.listening =', server.listening);
   console.log('[listen] server.address() =', server.address());
