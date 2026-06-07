@@ -1,0 +1,138 @@
+*** i need to build out the remaining bluebeam studio tools available via the api and add them to the mcp-tools.js. I need to check to see if I have a feature already, and if not, I need to add the features for Session Files to my mcp tooling. I do not need the entire mcp-tools.js to be reproduced. I only need the changes that need to be made to the file to add the missing tools. The endpoints and the documation is provided from the documation.
+LIST OF ENDPOINTS
+| Category            | Method | Endpoint                                                                         | Description                                          |
+|---------------------+--------+----------------------------------------------------------------------------------+------------------------------------------------------|
+| Sessions            | POST   | /publicapi/v1/sessions                                                           | Create a Studio Session                              |
+| Sessions            | GET    | /publicapi/v1/sessions                                                           | Get all Studio Sessions                              |
+| Sessions            | GET    | /publicapi/v1/sessions/{id}                                                      | Get a single Studio Session metadata                 |
+| Sessions            | PUT    | /publicapi/v1/sessions/{id}                                                      | Update a Studio Session                              |
+| Sessions            | DELETE | /publicapi/v1/sessions/{id}                                                      | Delete a Studio Session                              |
+| Sessions            | POST   | /publicapi/v1/sessions/{sessionId}/invite                                        | Invite user to Studio Session by email               |
+| Session Users       | GET    | /publicapi/v1/sessions/{sessionId}/users/{id}                                    | Get a single user in a Studio Session                |
+| Session Users       | PUT    | /publicapi/v1/sessions/{sessionId}/users/{id}                                    | Update user in a Studio Session                      |
+| Session Users       | GET    | /publicapi/v1/sessions/{sessionId}/users/{userId}/permissions                    | Get Studio Session user permissions                  |
+| Session Users       | PUT    | /publicapi/v1/sessions/{sessionId}/users/{userId}/permissions                    | Update Studio Session user permissions               |
+| Session Users       | POST   | /publicapi/v1/sessions/{sessionId}/users                                         | Add user to a Studio Session                         |
+| Session Users       | GET    | /publicapi/v1/sessions/{sessionId}/users                                         | Get all users in a Studio Session                    |
+| Session Files       | POST   | /publicapi/v1/sessions/{sessionId}/files/{id}/checkin                            | Update Studio Project copy                           |
+| Session Files       | POST   | /publicapi/v1/sessions/{sessionId}/files/{id}/snapshot                           | Start Studio Session document snapshot job           |
+| Session Files       | GET    | /publicapi/v1/sessions/{sessionId}/files/{id}/snapshot                           | Get metadata on Studio Session document snapshot job |
+| Session Files       | POST   | /publicapi/v1/sessions/{sessionId}/files/{id}/confirm-upload                     | Confirm Studio Session file upload                   |
+| Session Files       | GET    | /publicapi/v1/sessions/{sessionId}/files/{id}                                    | Get Studio Session file metadata                     |
+| Session Files       | DELETE | /publicapi/v1/sessions/{sessionId}/files/{id}                                    | Delete a Studio Session file                         |
+| Session Files       | POST   | /publicapi/v1/sessions/{sessionId}/files                                         | Create metadata for a new Studio Session file        |
+| Session Files       | GET    | /publicapi/v1/sessions/{sessionId}/files                                         | Get all files in a Studio Session                    |
+| Session Activities  | GET    | /publicapi/v1/sessions/{sessionId}/activities/{id}                               | Get a Studio Session activity                        |
+| Session Activities  | POST   | /publicapi/v1/sessions/{sessionId}/activities                                    | Create a Studio Session activity                     |
+| Session Activities  | GET    | /publicapi/v1/sessions/{sessionId}/activities                                    | Get all Studio Session activities                    |
+| Session Permissions | GET    | /publicapi/v1/sessions/{sessionId}/permissions                                   | Get Studio Session permissions                       |
+| Session Permissions | PUT    | /publicapi/v1/sessions/{sessionId}/permissions                                   | Update Studio Session permissions                    |
+| Project Users       | GET    | /publicapi/v1/projects/{projectId}/users/{id}                                    | Get a single user in a project                       |
+| Project Users       | PUT    | /publicapi/v1/projects/{projectId}/users/{id}                                    | Update user in a project                             |
+| Project Users       | DELETE | /publicapi/v1/projects/{projectId}/users/{id}                                    | Remove user from project                             |
+| Project Users       | POST   | /publicapi/v1/projects/{projectId}/users                                         | Add user to a project                                |
+| Project Users       | GET    | /publicapi/v1/projects/{projectId}/users                                         | Get all users in a project                           |
+| Project Users       | GET    | /publicapi/v1/projects/{projectId}/users/{userId}/permissions                    | Get project user permissions                         |
+| Project Users       | PUT    | /publicapi/v1/projects/{projectId}/users/{userId}/permissions                    | Update project user permissions                      |
+| Project Files       | POST   | /publicapi/v1/projects/{projectId}/files/{id}/checkout                           | Checkout file for modification                       |
+| Project Files       | DELETE | /publicapi/v1/projects/{projectId}/files/{id}/checkout                           | Revoke file checkout                                 |
+| Project Files       | POST   | /publicapi/v1/projects/{projectId}/files/{id}/confirm-checkin                    | Confirm checkin of project file                      |
+| Project Files       | POST   | /publicapi/v1/projects/{projectId}/files/{id}/checkout-to-session                | Checkout project file to Studio Session              |
+| Project Files       | POST   | /publicapi/v1/projects/{projectId}/files/{id}/copy                               | Copy a file                                          |
+| Project Files       | POST   | /publicapi/v1/projects/{projectId}/files/{id}/checkin                            | Checkin project file                                 |
+| Project Files       | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/revisions/{id}/restore         | Restore file revision                                |
+| Project Files       | GET    | /publicapi/v1/projects/{projectId}/files/by-path                                 | Get file metadata by path                            |
+| Project Files       | POST   | /publicapi/v1/projects/{projectId}/files/{id}/confirm-upload                     | Confirm project file upload                          |
+| Project Files       | GET    | /publicapi/v1/projects/{projectId}/files/{fileId}/revisions/{id}                 | Get a file revision metadata                         |
+| Project Files       | POST   | /publicapi/v1/projects/{projectId}/files                                         | Create metadata for a new project file               |
+| Project Files       | GET    | /publicapi/v1/projects/{projectId}/files                                         | Get all files in a project                           |
+| Project Files       | GET    | /publicapi/v1/projects/{projectId}/files/{fileId}/revisions                      | Get all file revisions                               |
+| Project Files       | GET    | /publicapi/v1/projects/{projectId}/files/{id}                                    | Get file metadata                                    |
+| Project Files       | PUT    | /publicapi/v1/projects/{projectId}/files/{id}                                    | Update project file                                  |
+| Project Files       | DELETE | /publicapi/v1/projects/{projectId}/files/{id}                                    | Delete a project file                                |
+| Project Permissions | GET    | /publicapi/v1/projects/{projectId}/permissions                                   | Get project permissions                              |
+| Project Permissions | PUT    | /publicapi/v1/projects/{projectId}/permissions                                   | Update project permissions                           |
+| Project Permissions | GET    | /publicapi/v1/projects/{projectId}/folders/{folderId}/permissions                | Get project folder permission                        |
+| Project Permissions | PUT    | /publicapi/v1/projects/{projectId}/folders/{folderId}/permissions                | Update project folder permissions                    |
+| Single Project      | GET    | /publicapi/v1/projects/{id}                                                      | Get a single project                                 |
+| Single Project      | PUT    | /publicapi/v1/projects/{id}                                                      | Update a project                                     |
+| Single Project      | DELETE | /publicapi/v1/projects/{id}                                                      | Delete a project                                     |
+| Single Project      | POST   | /publicapi/v1/projects/{projectId}/invite                                        | Invite user to project by email                      |
+| Project Folders     | GET    | /publicapi/v1/projects/{projectId}/folders/{id}/items                            | Get files/folders within folder                      |
+| Project Folders     | GET    | /publicapi/v1/projects/{projectId}/folders/{id}                                  | Get project folder metadata                          |
+| Project Folders     | PUT    | /publicapi/v1/projects/{projectId}/folders/{id}                                  | Update project folder                                |
+| Project Folders     | DELETE | /publicapi/v1/projects/{projectId}/folders/{id}                                  | Delete a project folder                              |
+| Project Folders     | POST   | /publicapi/v1/projects/{projectId}/folders                                       | Create a new empty project folder                    |
+| Project Folders     | GET    | /publicapi/v1/projects/{projectId}/folders                                       | Get all folders in a project                         |
+| Projects            | POST   | /publicapi/v1/projects                                                           | Create a project                                     |
+| Projects            | GET    | /publicapi/v1/projects                                                           | Get all projects                                     |
+| Beta Markups        | GET    | /publicapi/v2/sessions/{sessionId}/files/{fileId}/markups/details                | Detailed list of markups                             |
+| Beta Markups        | GET    | /publicapi/v2/sessions/{sessionId}/files/{fileId}/markups                        | List of markups                                      |
+| Beta Markups        | PUT    | /publicapi/v2/sessions/{sessionId}/files/{fileId}/markups/{markupId}/status      | Update status of a Session markup                    |
+| Beta Markups        | GET    | /publicapi/v2/sessions/{sessionId}/files/{fileId}/statuses                       | List valid statuses for markups                      |
+| Subscriptions       | GET    | /publicapi/v2/subscriptions/{subscriptionId}                                     | Return a single subscription                         |
+| Subscriptions       | DELETE | /publicapi/v2/subscriptions/{subscriptionId}                                     | Delete a subscription                                |
+| Subscriptions       | POST   | /publicapi/v2/subscriptions                                                      | Create a new subscription                            |
+| Subscriptions       | GET    | /publicapi/v2/subscriptions                                                      | List subscriptions user can access                   |
+| Subscriptions       | PUT    | /publicapi/v2/subscriptions                                                      | Update a subscription                                |
+| Shared Links        | POST   | /publicapi/v1/projects/{projectId}/sharedlinks                                   | Create a shared link for a project file              |
+| Shared Links        | GET    | /publicapi/v1/projects/{projectId}/sharedlinks                                   | Get all shared links in a project                    |
+| Shared Links        | GET    | /publicapi/v1/projects/{projectId}/sharedlinks/{id}                              | Get shared link metadata                             |
+| Shared Links        | PUT    | /publicapi/v1/projects/{projectId}/sharedlinks/{id}                              | Update shared link                                   |
+| Shared Links        | DELETE | /publicapi/v1/projects/{projectId}/sharedlinks/{id}                              | Delete shared link                                   |
+| Authentication      | POST   | /oauth2/token                                                                    | Get Authentication Token                             |
+| Authentication      | GET    | /oauth2/authorize                                                                | Get an Auth Code                                     |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/excel2pdf                 | Convert Excel to PDF                                 |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/pdfsecurity               | Apply security permissions to PDF                    |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/repair                    | Repair PDF file                                      |
+| File Jobs           | GET    | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/pagecount/{jobId}         | Retrieve PageCount value                             |
+| File Jobs           | GET    | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/pagesize/{jobId}          | Retrieve PageSize value                              |
+| File Jobs           | GET    | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/fileproperties/{jobId}    | Retrieve file properties list                        |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/flatten                   | Flatten annotations into page content                |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/word2pdf                  | Convert Word to PDF                                  |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/deletepages               | Delete pages from PDF                                |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/unflatten                 | Reverse flattening on PDF                            |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/headerandfooter           | Apply headers and footers to PDF                     |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/fileproperty              | Set a file property value                            |
+| File Jobs           | GET    | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/pagerotation/{jobId}      | Retrieve PageRotation value                          |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/exportcustomcolumns       | Export Custom Column definition to XML               |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/replacepages              | Replace pages from source PDF                        |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/openpassword              | Set open password for PDF                            |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/createpdfareport          | Generate PDF/A-1b compliance report                  |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/insertblankpages          | Insert new blank pages                               |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/importmarkups             | Import markups from files                            |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/exportmarkups             | Export PDF markups to output file                    |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/processcolors             | Convert page colors to color/grayscale               |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/saveaspdfa                | Convert document to PDF/A-1b                         |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/dwg2pdf                   | Convert DWG to PDF                                   |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/rotatepage                | Rotate pages by 90° increments                       |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/stamp                     | Stamp a PDF file                                     |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/importcustomcolumns       | Import Custom Column definition XML                  |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/pagerotation              | Create job returning page rotation                   |
+| File Jobs           | GET    | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/markuplist/{jobId}        | Retrieve markup list                                 |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/combine                   | Combine PDF with other PDFs                          |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/reversepages              | Reverse all pages in PDF                             |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/balancepages              | Balance total page count                             |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/exportformdata            | Export form data to XML/CSV/FDF                      |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/fileproperties            | Create job returning file properties                 |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/extractpages              | Extract pages from PDF                               |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/insertpages               | Insert PDF into active PDF                           |
+| File Jobs           | GET    | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/filepropertyvalue/{jobId} | Retrieve file property value                         |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/reducefilesize            | Reduce PDF file size                                 |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/pagecount                 | Create job returning page count                      |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/pagesize                  | Create job returning page size                       |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/ps2pdf                    | Convert PostScript to PDF                            |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/image2pdf                 | Convert image to PDF                                 |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/markuplist                | Create job generating markup list                    |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/filepropertyvalue         | Create job returning a file property value           |
+| File Jobs           | POST   | /publicapi/v1/projects/{projectId}/files/{fileId}/jobs/splitpages                | Extract all pages to individual PDFs                 |
+| Jobs                | GET    | /publicapi/v1/jobs/{id}/results                                                  | Get list of all job results metadata                 |
+| Jobs                | GET    | /publicapi/v1/jobs/{id}/results/{resultId}                                       | Get a single job result metadata                     |
+| Jobs                | GET    | /publicapi/v1/jobs                                                               | Get a list of jobs                                   |
+| Jobs                | PUT    | /publicapi/v1/jobs/{id}/cancel                                                   | Cancel a job                                         |
+| Jobs                | GET    | /publicapi/v1/jobs/{id}                                                          | Get a single job metadata                            |
+| Misc                | GET    | /publicapi/v1/healthcheck                                                        | Healthcheck                                          |
+| Misc                | GET    | /publicapi/api/version                                                           | Get Current Version                                  |
+| Misc                | GET    | /publicapi/v1/users/me                                                           | Get info about authenticated user                    |
+| Misc                | PUT    | /publicapi/v1/users/me                                                           | Update info about authenticated user                 |
+|                     |        |                                                                                  |                                                      |
